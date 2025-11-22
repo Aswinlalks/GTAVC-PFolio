@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - ASWIN LAL KS</title>
+    <!-- Use a retro-style font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Vice City Neon Palette */
+            --color-pink: #ff0099;
+            --color-cyan: #00ffff;
+            --color-yellow: #ffcc00;
+            --color-dark: #1a0033; /* Dark purple/blue background */
+            --color-accent-bg: #400080;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            /* Using the uploaded image as the fixed background again */
+            background-image: url('uploaded:image_7bdb51.jpg-a91f01d6-09d0-4eda-9e92-279ad4f3bb52');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #000000; /* Dark color for blending/fallback */
+            background-blend-mode: multiply; /* Helps the foreground elements stand out */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.5s;
+            position: relative; 
+            z-index: 1; 
+        }
+
+        /* --- Utility for Neon Glow Effect --- */
+        .neon-text {
+            text-shadow: 0 0 5px var(--color-cyan),
+                         0 0 10px var(--color-cyan),
+                         0 0 20px var(--color-cyan),
+                         0 0 40px var(--color-pink);
+            color: white;
+        }
+        
+        /* --- SPLASH SCREEN STYLES --- */
+
+        #splash-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90vw;
+            max-width: 1200px;
+            height: 80vh;
+            max-height: 800px;
+            padding: 20px;
+            /* Adjusted background to be semi-transparent to allow the body image to show */
+            background-color: rgba(0, 0, 0, 0.5); 
+            border: 5px solid var(--color-pink);
+            box-shadow: 0 0 50px rgba(255, 0, 153, 0.9);
+            z-index: 2; /* Ensure splash screen is above the body overlay */
+        }
+        
+        .gta-logo {
+            font-family: 'Bebas Neue', cursive;
+            text-align: center;
+            line-height: 0.8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            cursor: pointer; /* Added cursor to indicate clickability */
+        }
+        
+        .gta-logo .gta-main {
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 
+                3px 3px 0px #000, 
+                6px 6px 0px var(--color-pink);
+        }
+
+        .gta-logo .vice-city {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--color-pink);
+            letter-spacing: 2px;
+            font-style: italic;
+            position: relative;
+            text-shadow: 0 0 10px var(--color-pink), 0 0 20px var(--color-pink);
+            line-height: 1;
+        }
+
+    
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            grid-template-rows: repeat(2, 1fr);
+            gap: 5px;
+            width: 100%;
+            flex-grow: 1;
+            margin-top: 50px; /* Space for the logo */
+        }
+        
+        .grid-panel {
+            background-color: rgba(64, 0, 128, 0.8); /* Semi-transparent background */
+            border: 3px solid var(--color-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: clamp(1.2rem, 2vw, 1.2rem);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-panel:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px var(--color-cyan);
+            z-index: 10;
+        }
+
+        /* Specific panel background/colors (mimicking the original art panels) */
+        .panel-1 { background-color: rgba(0, 128, 128, 0.8); } 
+        .panel-2 { background-color: rgba(255, 85, 0, 0.8); } 
+        .panel-3 { background-color: rgba(128, 0, 128, 0.8); } 
+        .panel-4 { background-color: rgba(51, 51, 51, 0.8); } 
+        .panel-5 { background-color: rgba(255, 0, 85, 0.8); } 
+        .panel-6 { background-color: rgba(0, 170, 0, 0.8); } 
+        
+        /* Adjust layout for smaller screens */
+        @media (max-width: 768px) {
+            #splash-screen {
+                height: auto;
+                padding: 10px;
+                width: 95vw;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .grid-panel {
+                height: 100px;
+                grid-column: 1 / span 1 !important;
+                grid-row: auto !important;
+            }
+            .gta-logo .vice-city::after {
+                bottom: -25px;
+            }
+        }
+        
+        /* --- PORTFOLIO CONTENT STYLES --- */
+        
+        #portfolio-content {
+            display: none; /* Starts hidden */
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            background-color: #000;
+            border: 5px solid var(--color-cyan);
+            box-shadow: 0 0 50px var(--color-cyan);
+            min-height: 80vh;
+            z-index: 10;
+        }
+        
+        .content-header {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--color-pink);
+            text-align: center;
+            border-bottom: 2px dashed var(--color-yellow);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+            /* Added margin-top to content sections to give space below the header when scrolling */
+            margin-top: 20px;
+            border-left: 5px solid var(--color-pink);
+            padding-left: 20px;
+            padding-top: 10px; /* Padding for smooth scrolling anchor target */
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            color: var(--color-cyan);
+            margin-top: 0;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.7);
+        }
+        
+        .education-item {
+            border: 1px solid var(--color-accent-bg);
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: rgba(30, 0, 50, 0.7);
+        }
+        .education-item strong {
+            color: var(--color-yellow);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .project-card {
+            background-color: var(--color-dark);
+            border: 2px solid var(--color-yellow);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            transition: background-color 0.2s;
+        }
+        
+        .project-card:hover {
+            background-color: var(--color-accent-bg);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background-color: var(--color-pink);
+            color: #000;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* The Actual "Exit City" button */
+        .enter-button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            border: 4px solid var(--color-yellow);
+            background-color: var(--color-pink);
+            color: #000;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--color-yellow);
+            transition: all 0.2s;
+            margin-top: 30px;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .enter-button:hover {
+            background-color: var(--color-cyan);
+            color: var(--color-dark);
+            border-color: var(--color-pink);
+            box-shadow: 0 0 25px var(--color-cyan), 0 0 50px var(--color-cyan);
+            transform: scale(1.05);
+        }
+
+
+        /* Responsive adjustments for content */
+        @media (max-width: 600px) {
+            #portfolio-content {
+                padding: 20px;
+            }
+            .content-header {
+                font-size: 2rem;
+            }
+            .content-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO ELEMENT FOR MENU HOVER SOUND -->
+    <audio id="menu-beep" preload="auto" muted>
+        <source src="audio/Voicy_Back_Exit.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- AUDIO ELEMENT FOR MENU CLICK/SELECT SOUND -->
+    <audio id="menu-click" preload="auto" muted>
+        <source src="audio/Voicy_Taking Guns.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- AUDIO ELEMENT FOR MENU EXIT SOUND -->
+    <audio id="menu-exit" preload="auto" muted>
+        <source src="audio/Voicy_Notifications .mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- VICE CITY SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="gta-logo" onclick="startPortfolio('about-section')">
+            <!-- The logo is now clickable to proceed directly to the top of the content -->
+            <div class="gta-main">ASWIN LAL K S</div>
+            <div class="vice-city">EEE STUDENT, MITS KOCHI</div>
+        </div>
+
+        <div class="grid-container">
+            <!-- Added onmouseover to trigger the menu sound -->
+            <div class="grid-panel panel-1" onclick="startPortfolio('about-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">About Me</span>
+            </div>
+            <div class="grid-panel panel-2" onclick="startPortfolio('projects-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">Projects</span>
+            </div>
+            <div class="grid-panel panel-3" onclick="startPortfolio('contact-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">Contact</span>
+            </div>
+            <div class="grid-panel panel-4" onclick="startPortfolio('experience-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">Experience</span>
+            </div>
+            <div class="grid-panel panel-5" onclick="startPortfolio('skills-achievements-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">Skills / Achievements</span>
+            </div>
+            <div class="grid-panel panel-6" onclick="startPortfolio('resume-section')" onmouseover="playMenuBeep()">
+                <span class="neon-text">Resume</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO CONTENT (Simulated In-Game Menu) -->
+    <div id="portfolio-content">
+        <!-- Standardized content header -->
+        <div class="content-header">ASWIN LAL K S</div>
+
+        <div class="content-section" id="about-section">
+            <h2>About Me</h2>
+            <p>I am ASWIN LAL K S, a dedicated B.Tech student at MITS, majoring in Electrical and Electronics Engineering with a minor in Software Engineering. I focus on high-performance development and engineering, specializing in embedded systems, motor control, and technical automation. Much like a high-profile target, I take control of any mission, ensuring quality from planning to deployment. Currently operating in the digital and hardware landscape, seeking high-stakes contracts.</p>
+
+            <h3>Education & Training</h3>
+            <div class="education-item">
+                <strong>B.Tech in Electrical and Electronics Engineering (Major) & Software Engineering (Minor)</strong>
+                <span>Muthoot Institute of Technology and Science (MITS), Ernakulam, Kerala (AUG 2022 - 2026)</span>
+                <p>CGPA: 7.83/10. Strong foundation in C, C++, PCB Designing, Arduino, ESP32, and MATLAB Simulink.</p>
+            </div>
+            <div class="education-item">
+                <strong>Higher Secondary Education (PCM with Computer Science)</strong>
+                <span>Sacred Heart Higher Secondary School, Ernakulam, Kerala (JUN 2020 - MAR 2022)</span>
+                <p>Score: 95.25%.</p>
+            </div>
+            <div class="education-item">
+                <strong>High School Education (SCERT, Kerala)</strong>
+                <span>Sacred Heart High School, Ernakulam, Kerala (JUN 2017 - MAR 2020)</span>
+                <p>Score: 99.99%.</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="projects-section">
+            <h2>Projects</h2>
+            
+            <div class="project-card">
+                <strong>EcoLoop Aquaponics - Zero Waste Farming (IEEE Smart Village Funded)</strong>
+                <p>Received a grant of $2982. Awarded winners at the IEEE Smart Village Symposium (DA-IICT, Gujarat, Nov 2024). Focused on zero-waste farming powered by solar energy and insect-based recycling.</p>
+            </div>
+            <div class="project-card">
+                <strong>Passive Balancing Battery Management System (BMS)</strong>
+                <p>Led design and development of a passive balancing BMS with custom PCB layout. Validated performance through MATLAB/Simulink modeling to extract Thevenin parameters and ensure stable cell balancing.</p>
+            </div>
+            <div class="project-card">
+                <strong>EEE BOT - Telegram Bot for EEE Students</strong>
+                <p>Independently developed a Telegram bot using Python and BeautifulSoup to automate assignment retrieval and study material sharing. Implemented structured web scraping and uptime monitoring with robust error recovery.</p>
+            </div>
+            <div class="project-card">
+                <strong>BLDC Motor Controller</strong>
+                <p>Designed and implemented a 3-phase BLDC motor controller using MOSFETs and an Arduino Nano. Developed gate driver logic and optimized PWM signal control for smooth motor operation.</p>
+            </div>
+            <div class="project-card">
+                <strong>Python Drowsy Detection with Model Car</strong>
+                <p>Designed and implemented a real-time drowsy detection system for a model car using Python and Arduino, utilizing computer vision for facial feature analysis and serial communication for robust control.</p>
+            </div>
+            <div class="project-card">
+                <strong>K-12 Signal House Project (IEEE SPS Kerala Chapter)</strong>
+                <p>Team member contributing to enhancing technical education for school students through the implementation of diverse circuits within portable boxes. Involved in design and integration phases.</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="experience-section">
+            <h2>Experience</h2>
+            
+            <h3>Internships</h3>
+            <div class="project-card">
+                <strong>Research Internship at NIT Trichy, Tamil Nadu (June 2025)</strong>
+                <p>Conducted research on internal resistance characterization of lead-acid batteries. Designed and simulated battery models in MATLAB/Simulink and designed hardware test setup using microcontroller-based switching.</p>
+            </div>
+             <div class="project-card">
+                <strong>Manual Testing Internship at Talrop, Kochi, Kerala (JUL 2024 - JAN 2025)</strong>
+                <p>Worked to ensure product quality through manual testing of web applications. Designed and executed test cases, test scenarios, and bug reports to identify and document software issues.</p>
+            </div>
+
+            <h3>Involvement & Leadership</h3>
+            <div class="education-item">
+                <strong>Leadership Roles:</strong> Battery Lead, MITS eBaja (Present); Tech Lead, µLearn MITS (Present); Interest Group Lead, µLearn MITS (2022-2023).
+            </div>
+            <div class="education-item">
+                <strong>Achievements:</strong> First runner-up in Freshmen Firewall CTF (2024); First runner-up in APJ Abdul Kalam Energy Quiz (2024); Secured a copyright for advanced solar tracking system project (2024).
+            </div>
+        </div>
+
+        <div class="content-section" id="skills-achievements-section">
+            <h2>Extra Skills / Achievements</h2>
+            <h3>Technical Arsenal</h3>
+            <div class="skill-list">
+                <span class="skill-tag">PCB Designing</span>
+                <span class="skill-tag">C / C++</span>
+                <span class="skill-tag">Arduino / ESP32</span>
+                <span class="skill-tag">MATLAB Simulink</span>
+                <span class="skill-tag">Web Scraping (Python)</span>
+                <span class="skill-tag">Computer Vision (Python)</span>
+                <span class="skill-tag">Oscilloscope & Multimeter Use</span>
+                <span class="skill-tag">MS Office</span>
+            </div>
+            <h3>Certifications & Training</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Cambridge Linguaskill Business English (B2)</span>
+                <span class="skill-tag">Simpscape Battery Onramp - MATLAB</span>
+                <span class="skill-tag">KGF Competition (IEEE RFID)</span>
+                <span class="skill-tag">Drone Workshop (Dronex-IEEE)</span>
+            </div>
+            <h3>Languages</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Malayalam (Native)</span>
+                <span class="skill-tag">English (Fluent)</span>
+                <span class="skill-tag">Hindi (Working Knowledge)</span>
+                <span class="skill-tag">French (Working Knowledge)</span>
+            </div>
+        </div>
+
+
+        <div class="content-section" id="resume-section">
+            <h2>Resume</h2>
+            <p>Download my full, formatted Resume for a detailed look at my career history and qualifications.</p>
+            <a href="docs/Resume_AswinLalKS.pdf" class="enter-button" style="text-decoration: none;">&gt; Download Resume</a>
+        </div>
+
+        <div class="content-section" id="contact-section">
+            <h2>Contact</h2>
+
+            <p><strong>Phone:</strong> +91 7012744478</p>
+            <p><strong>Email:</strong> aswinlalks@gmail.com</p>
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/aswinlalks" class="neon-text" style="color: var(--color-cyan);">/in/aswinlalks</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/Aswinlalks" class="neon-text" style="color: var(--color-cyan);">/Aswinlalks</a></p>
+        </div>
+
+
+        <button class="enter-button" onclick="goBackToSplash()">HOME</button>
+    </div>
+
+    <script>
+        // JavaScript to handle the transition between the splash screen and the portfolio
+        
+        const splashScreen = document.getElementById('splash-screen');
+        const portfolioContent = document.getElementById('portfolio-content');
+        const body = document.body;
+        let audioInitialized = false;
+
+        /**
+         * Ensures audio is unmuted on first user interaction.
+         */
+        function ensureAudioUnmuted() {
+            if (!audioInitialized) {
+                // Initialize all three audio elements
+                document.getElementById('menu-beep').muted = false;
+                document.getElementById('menu-click').muted = false;
+                document.getElementById('menu-exit').muted = false; 
+                audioInitialized = true;
+            }
+        }
+        
+        /**
+         * Plays the menu beep sound (for hover).
+         */
+        function playMenuBeep() {
+            ensureAudioUnmuted();
+            const audio = document.getElementById('menu-beep');
+            
+            // Always reset audio time to 0 to allow rapid trigger on hover
+            audio.currentTime = 0;
+            audio.play().catch(e => {
+                console.error("Hover audio playback blocked:", e.message);
+            });
+        }
+
+        /**
+         * Plays the menu click sound (for selection).
+         */
+        function playMenuClick() {
+            ensureAudioUnmuted();
+            const audio = document.getElementById('menu-click');
+            
+            // Always reset audio time to 0
+            audio.currentTime = 0;
+            audio.play().catch(e => {
+                console.error("Click audio playback blocked:", e.message);
+            });
+        }
+
+        /**
+         * Plays the menu exit sound (for Exit City button).
+         */
+        function playMenuExit() {
+            ensureAudioUnmuted();
+            const audio = document.getElementById('menu-exit'); 
+            
+            // Always reset audio time to 0
+            audio.currentTime = 0;
+            audio.play().catch(e => {
+                console.error("Exit audio playback blocked:", e.message);
+            });
+        }
+
+
+        // --- NAVIGATION LOGIC ---
+
+        /**
+         * Scrolls the portfolio content to the specified section.
+         * @param {string} sectionId The ID of the section to scroll to (e.g., 'about-section').
+         */
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // Scroll behavior for a smooth jump to the section
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /**
+         * Simulates the "Enter" action, transitioning to the portfolio.
+         * @param {string} [initialSectionId] Optional ID of the section to scroll to after transition.
+         */
+        function startPortfolio(initialSectionId = 'about-section') {
+            // Play the distinct click sound
+            playMenuClick();
+
+            // Check if we are already in the content area (e.g., user clicked a panel)
+            if (portfolioContent.style.display === 'block') {
+                scrollToSection(initialSectionId);
+                return;
+            }
+
+            // Apply a fade-out effect to the splash screen
+            splashScreen.style.opacity = '0';
+            
+            // Wait for the fade-out, then switch the display
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+                portfolioContent.style.display = 'block';
+                
+                // Reset opacity for the content page to fade in
+                portfolioContent.style.opacity = '0';
+                
+                // Change background to solid black for clean content reading
+                body.style.backgroundColor = '#000000'; 
+                body.style.backgroundImage = 'none'; // Remove splash screen image
+                body.style.backgroundBlendMode = 'normal';
+
+                // Small delay for the content to fade in
+                setTimeout(() => {
+                    portfolioContent.style.opacity = '1';
+                    // Scroll to the specified section after the page is fully displayed
+                    scrollToSection(initialSectionId); 
+                }, 50);
+
+            }, 500); // This matches the CSS transition time
+        }
+
+        /**
+         * Goes back to the initial splash screen.
+         */
+        function goBackToSplash() {
+            // Play the distinct exit sound when exiting the city (CHANGED)
+            playMenuExit();
+            
+            portfolioContent.style.opacity = '0';
+
+            setTimeout(() => {
+                portfolioContent.style.display = 'none';
+                splashScreen.style.display = 'flex';
+                
+                // Scroll content back to the top just in case
+                portfolioContent.scrollTo(0, 0);
+
+                // Restore the Vice City image background
+                body.style.backgroundImage = "url('uploaded:image_7bdb51.jpg-a91f01d6-09d0-4eda-9e92-279ad4f3bb52')";
+                body.style.backgroundColor = '#000000'; 
+                body.style.backgroundBlendMode = 'multiply';
+
+                setTimeout(() => {
+                    splashScreen.style.opacity = '1';
+                }, 50);
+
+            }, 500);
+        }
+    </script>
+</body>
+</html>
